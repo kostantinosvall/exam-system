@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Σύνδεση — Σύστημα Εξετάσεων</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+    .login-card { width: 100%; max-width: 400px; padding: 36px; }
+  </style>
+</head>
+<body>
+
+  <div class="card login-card">
+    <h2>Σύνδεση</h2>
+    <p class="muted" style="margin-bottom: 24px;">Σύστημα Αυτόματης Παραγωγής Θεμάτων</p>
+
+    <div id="error-box" class="msg msg-error hidden"></div>
+
+    <form id="login-form">
+      <label for="username">Όνομα χρήστη</label>
+      <input type="text" id="username" required autocomplete="username">
+
+      <label for="password">Κωδικός</label>
+      <input type="password" id="password" required autocomplete="current-password">
+
+      <button type="submit" class="btn btn-full" id="submit-btn">Σύνδεση</button>
+    </form>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    // === ΣΗΜΕΙΟ 1: ήδη συνδεδεμένος ===
+    if (isLoggedIn()) {
+      const rt = sessionStorage.getItem('returnTo');
+      if (rt) {
+        sessionStorage.removeItem('returnTo');
+        window.location.replace(rt);
+      } else {
+        window.location.replace(getRole() === 'teacher' ? 'teacher.html' : 'student.html');
+      }
+    }
+
+    const form = document.getElementById('login-form');
+    const errorBox = document.getElementById('error-box');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      errorBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Σύνδεση...';
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const data = await apiPost('/login/', { username, password });
+        saveAuth(data.token, data.role, data.username);
+
+        // === ΣΗΜΕΙΟ 2: μετά από επιτυχή σύνδεση ===
+        const returnTo = sessionStorage.getItem('returnTo');
+        if (returnTo) {
+          sessionStorage.removeItem('returnTo');
+          window.location.href = returnTo;
+        } else {
+          window.location.href = data.role === 'teacher' ? 'teacher.html' : 'student.html';
+        }
+
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Σύνδεση';
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Πίνακας Καθηγητή</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js"></script>
+  <script src="js/guard.js"></script>
+  <script>requireAuth('teacher');</script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <nav class="topnav">
+        <a href="teacher.html" class="active">Ερωτήσεις</a>
+        <a href="test-builder.html">Δημιουργία Τεστ</a>
+        <a href="stats.html">Στατιστικά</a>
+      </nav>
+      <div class="user">
+        <a href="profile.html" id="current-user" class="user-link"></a>
+        <button class="btn btn-sm btn-secondary" id="logout-btn">Αποσύνδεση</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ===== ΦΟΡΜΑ ΝΕΑΣ ΕΡΩΤΗΣΗΣ ===== -->
+    <div class="card">
+      <h2>Νέα Ερώτηση</h2>
+
+      <div id="form-msg" class="msg hidden"></div>
+
+      <label for="course-select">Μάθημα</label>
+      <select id="course-select">
+        <option value="">— Επιλέξτε μάθημα —</option>
+        <option value="__new__">+ Νέο μάθημα...</option>
+      </select>
+
+      <div id="new-course-wrap" class="hidden">
+        <label for="new-course-name">Όνομα νέου μαθήματος</label>
+        <input type="text" id="new-course-name" placeholder="π.χ. Δομές Δεδομένων">
+      </div>
+
+      <label for="q-text">Εκφώνηση ερώτησης</label>
+      <textarea id="q-text" placeholder="Γράψτε την ερώτηση..."></textarea>
+
+      <label>Τύπος ερώτησης</label>
+      <div class="row" style="margin-bottom: 16px;">
+        <label class="row" style="font-weight: normal; margin: 0;">
+          <input type="radio" name="qtype" value="mcq" checked style="width: auto; margin: 0 6px 0 0;">
+          Πολλαπλής επιλογής
+        </label>
+        <label class="row" style="font-weight: normal; margin: 0;">
+          <input type="radio" name="qtype" value="true_false" style="width: auto; margin: 0 6px 0 0;">
+          Σωστό / Λάθος
+        </label>
+      </div>
+
+      <label for="q-difficulty">Δυσκολία (0–10)</label>
+      <input type="number" id="q-difficulty" min="0" max="10" step="0.5" value="5">
+
+      <label>Επιλογές απάντησης <span class="muted">(επιλέξτε τη σωστή)</span></label>
+      <div id="options-list"></div>
+      <button type="button" class="btn btn-secondary btn-sm" id="add-option-btn">+ Προσθήκη επιλογής</button>
+
+      <div class="mt">
+        <button type="button" class="btn" id="save-question-btn">Αποθήκευση Ερώτησης</button>
+      </div>
+    </div>
+
+    <!-- ===== ΟΙ ΕΡΩΤΗΣΕΙΣ ΜΟΥ ===== -->
+    <div class="card">
+      <h2>Οι Ερωτήσεις μου</h2>
+      <div id="questions-msg" class="msg hidden"></div>
+      <div id="my-questions">
+        <div class="spinner">Φόρτωση...</div>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <script src="js/teacher.js"></script>
+
+</body>
+</html>

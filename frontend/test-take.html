@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Εκτέλεση Τεστ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js"></script>
+  <script src="js/guard.js"></script>
+  <script>requireAuth('student');</script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <h1 id="test-title">Τεστ</h1>
+      <div class="timer" id="timer">--:--</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="loading" class="card"><div class="spinner">Φόρτωση τεστ...</div></div>
+
+    <div id="test-area" class="hidden">
+      <div class="card">
+        <div class="q-header">
+          <span id="q-counter" class="muted"></span>
+        </div>
+        <div id="question-box"></div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" id="prev-btn">← Προηγούμενη</button>
+          <button class="btn btn-secondary" id="next-btn">Επόμενη →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="progress-dots" class="progress-dots"></div>
+        <p class="muted" id="progress-text" style="margin:12px 0;"></p>
+        <button class="btn btn-full" id="submit-btn">Υποβολή Τεστ</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <script src="js/test-take.js"></script>
+
+</body>
+</html>

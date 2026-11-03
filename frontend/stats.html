@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Στατιστικά</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Chart.js μέσω CDN — καμία εγκατάσταση -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/guard.js"></script>
+  <script>requireAuth('teacher');</script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <nav class="topnav">
+        <a href="teacher.html">Ερωτήσεις</a>
+        <a href="test-builder.html">Δημιουργία Τεστ</a>
+        <a href="stats.html" class="active">Στατιστικά</a>
+      </nav>
+      <div class="user">
+        <a href="profile.html" id="current-user" class="user-link"></a>
+        <button class="btn btn-sm btn-secondary" id="logout-btn">Αποσύνδεση</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Επιλογή μαθήματος -->
+    <div class="card">
+      <h2>Στατιστικά Μαθήματος</h2>
+      <div id="stats-msg" class="msg hidden"></div>
+      <label for="stats-course">Μάθημα</label>
+      <select id="stats-course">
+        <option value="">— Επιλέξτε μάθημα —</option>
+      </select>
+    </div>
+
+    <!-- 1. Σύγκριση τεστ -->
+    <div class="card hidden" id="comparison-card">
+      <h2>Σύγκριση Τεστ</h2>
+      <div id="comparison-content"></div>
+    </div>
+
+    <!-- 2. Ανάλυση ενός τεστ -->
+    <div class="card hidden" id="test-detail-card">
+      <h2>Ανάλυση Τεστ</h2>
+      <label for="test-select">Επιλέξτε τεστ</label>
+      <select id="test-select">
+        <option value="">— Επιλέξτε τεστ —</option>
+      </select>
+      <div id="test-detail-content"></div>
+    </div>
+
+    <!-- 3. Ανάλυση ερωτήσεων -->
+    <div class="card hidden" id="questions-analysis-card">
+      <h2>Ανάλυση Ερωτήσεων</h2>
+      <p class="muted" style="margin-bottom: 12px;">
+        Σύγκριση δηλωμένης δυσκολίας με το πραγματικό ποσοστό επιτυχίας.
+      </p>
+      <div id="questions-analysis-content"></div>
+    </div>
+
+  </div>
+
+
+  <script src="js/stats.js"></script>
+
+</body>
+</html>
+

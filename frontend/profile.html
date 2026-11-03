@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Τα Στοιχεία μου</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <nav class="topnav" id="dynamic-nav"></nav>
+      <div class="user">
+        <a href="profile.html" id="current-user" class="user-link"></a>
+        <button class="btn btn-sm btn-secondary" id="logout-btn">Αποσύνδεση</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card" style="max-width: 520px; margin: 0 auto;">
+      <h2>Τα Στοιχεία μου</h2>
+
+      <div id="profile-msg" class="msg hidden"></div>
+
+      <div id="profile-form" class="hidden">
+
+        <label>Ρόλος</label>
+        <input type="text" id="p-role" disabled
+               style="background:#eef1f5; color:var(--muted);">
+        <p class="muted" style="margin:-10px 0 18px;">
+          Ο ρόλος δεν μπορεί να αλλάξει.
+        </p>
+
+        <label for="p-username">Όνομα χρήστη</label>
+        <input type="text" id="p-username">
+
+        <label for="p-email">Email</label>
+        <input type="email" id="p-email">
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;">
+
+        <h3 style="font-size:15px; color:var(--navy); margin-bottom:12px;">
+          Αλλαγή Κωδικού <span class="muted">(προαιρετικό)</span>
+        </h3>
+
+        <label for="p-current-pass">Τρέχων κωδικός</label>
+        <input type="password" id="p-current-pass" autocomplete="current-password"
+               placeholder="Μόνο αν αλλάζετε κωδικό">
+
+        <label for="p-new-pass">Νέος κωδικός</label>
+        <input type="password" id="p-new-pass" autocomplete="new-password"
+               placeholder="Τουλάχιστον 6 χαρακτήρες">
+
+        <label for="p-confirm-pass">Επιβεβαίωση νέου κωδικού</label>
+        <input type="password" id="p-confirm-pass" autocomplete="new-password">
+
+        <button class="btn btn-full mt" id="save-profile-btn">Αποθήκευση Αλλαγών</button>
+      </div>
+
+      <div id="loading" class="spinner">Φόρτωση...</div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/guard.js"></script>
+  <script src="js/profile.js"></script>
+
+</body>
+</html>

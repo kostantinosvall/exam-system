@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ιστορικό</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js"></script>
+  <script src="js/guard.js"></script>
+  <script>requireAuth('student');</script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <nav class="topnav">
+        <a href="student.html">Τεστ</a>
+        <a href="student-history.html" class="active">Ιστορικό</a>
+      </nav>
+      <div class="user">
+        <a href="profile.html" id="current-user" class="user-link"></a>
+        <button class="btn btn-sm btn-secondary" id="logout-btn">Αποσύνδεση</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>Ιστορικό Προσπαθειών</h2>
+      <div id="history-msg" class="msg hidden"></div>
+      <div id="history-content"><div class="spinner">Φόρτωση...</div></div>
+    </div>
+  </div>
+
+  
+  <script src="js/history.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Δημιουργία Τεστ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js"></script>
+  <script src="js/guard.js"></script>
+  <script>requireAuth('teacher');</script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <nav class="topnav">
+        <a href="teacher.html">Ερωτήσεις</a>
+        <a href="test-builder.html" class="active">Δημιουργία Τεστ</a>
+        <a href="stats.html">Στατιστικά</a>
+      </nav>
+      <div class="user">
+        <a href="profile.html" id="current-user" class="user-link"></a>
+        <button class="btn btn-sm btn-secondary" id="logout-btn">Αποσύνδεση</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>Δημιουργία Χειροκίνητου Τεστ</h2>
+
+      <div id="builder-msg" class="msg hidden"></div>
+
+      <label for="tb-course">Μάθημα</label>
+      <select id="tb-course">
+        <option value="">— Επιλέξτε μάθημα —</option>
+      </select>
+
+      <div class="row">
+        <div style="flex: 2;">
+          <label for="tb-title">Τίτλος τεστ</label>
+          <input type="text" id="tb-title" placeholder="π.χ. ΒΔ - Ενδιάμεση Εξέταση">
+        </div>
+        <div style="flex: 1;">
+          <label for="tb-minutes">Λεπτά ανά ερώτηση</label>
+          <input type="number" id="tb-minutes" min="0.5" step="0.5" value="2">
+        </div>
+      </div>
+
+      <!-- Dual list -->
+      <div class="dual">
+        <div class="dual-col">
+          <h3>Διαθέσιμες ερωτήσεις</h3>
+          <div class="dual-box" id="available-box">
+            <p class="muted" style="padding:8px;">Επιλέξτε μάθημα.</p>
+          </div>
+        </div>
+        <div class="dual-col">
+          <h3>Επιλεγμένες <span class="muted">(με σειρά)</span></h3>
+          <div class="dual-box" id="selected-box">
+            <p class="muted" style="padding:8px;">Καμία επιλογή ακόμα.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="muted" id="summary">Σύνολο: 0 ερωτήσεις</p>
+
+      <div class="mt">
+        <button type="button" class="btn" id="create-test-btn">Δημιουργία Τεστ</button>
+      </div>
+    </div>
+     <!-- ===== ΤΑ ΤΕΣΤ ΜΟΥ ===== -->
+    <div class="card">
+      <h2>Τα Τεστ μου</h2>
+      <div id="tests-msg" class="msg hidden"></div>
+      <div id="my-tests">
+        <div class="spinner">Φόρτωση...</div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  
+  <script src="js/test-builder.js"></script>
+
+</body>
+</html>

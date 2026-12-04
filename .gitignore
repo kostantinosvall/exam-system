@@ -8,3 +8,6 @@ __pycache__/
 .env
 *.log
 *.sqlite3
+
+tools/results/
+
